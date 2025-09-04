@@ -27,8 +27,7 @@ function DownloadLibrary {
     Write-Host "Downloading C-API v$libVersion into $archiveFile"
     Write-Host "Downloading from URL: $url"
 
-    $wc = New-Object System.Net.WebClient
-    $wc.DownloadFile($url, $archiveFile)
+    Invoke-WebRequest -Uri $url -Method Get -OutFile $archiveFile
 
     if (!(Test-Path "$extractedLibDir" -PathType Container)) {
         New-Item "$extractedLibDir" -ItemType directory
